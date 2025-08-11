@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CelusMX — Contacto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="logo">CelusMX</div>
+      <div class="links">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="registro.html">Registro</a>
+      </div>
+      <div class="cart">
+        <a href="catalogo.html" class="btn btn--green">Carrito</a>
+        <span id="cartCount" class="cart-bubble" aria-label="artículos en carrito" hidden>0</span>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1 style="font-family:'Poppins',sans-serif;margin:0 0 10px 0">Contacto</h1>
+      <p>Envíanos tus dudas o solicita una cotización. El formulario valida datos en tiempo real. <span class="small">Si no configuras un backend, usaremos un envío simulado y verás la página de confirmación.</span></p>
+    </header>
+
+    <form id="formContacto" action="https://formspree.io/f/xxxxxx" method="POST" novalidate>
+      <input type="hidden" name="_redirect" value="gracias.html">
+      <div class="row">
+        <div class="field">
+          <label for="cNombre">Nombre completo</label>
+          <input id="cNombre" name="nombre" type="text" required minlength="3" placeholder="Tu nombre">
+          <div class="error" id="e-cNombre">Ingresa al menos 3 caracteres.</div>
+        </div>
+        <div class="field">
+          <label for="cEmail">Email</label>
+          <input id="cEmail" name="email" type="email" required placeholder="tucorreo@dominio.com">
+          <div class="error" id="e-cEmail">Ingresa un email válido.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="cAsunto">Asunto</label>
+          <select id="cAsunto" name="asunto" required>
+            <option value="">Selecciona…</option>
+            <option>Consulta general</option>
+            <option>Cotización</option>
+            <option>Soporte</option>
+          </select>
+          <div class="error" id="e-cAsunto">Selecciona un asunto.</div>
+        </div>
+        <div class="field">
+          <label for="cTelefono">Teléfono (opcional)</label>
+          <input id="cTelefono" name="telefono" type="tel" inputmode="numeric" pattern="\d{10}" placeholder="10 dígitos">
+          <div class="help">Formato sugerido: 10 dígitos (solo números).</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cMensaje">Mensaje</label>
+        <textarea id="cMensaje" name="mensaje" required minlength="10" placeholder="Cuéntanos tu duda…"></textarea>
+        <div class="error" id="e-cMensaje">Escribe al menos 10 caracteres.</div>
+      </div>
+
+      <button class="btn" type="submit">Enviar</button>
+      <span id="estadoContacto" class="small" role="status" aria-live="polite" style="margin-left:10px"></span>
+    </form>
+
+    <footer>© 2025 CelusMX — Demo educativa (HTML/CSS/JS). Publicado con GitHub Pages.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

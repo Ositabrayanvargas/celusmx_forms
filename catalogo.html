@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CelusMX — Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="logo">CelusMX</div>
+      <div class="links">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="registro.html">Registro</a>
+      </div>
+      <div class="cart">
+        <a href="catalogo.html" class="btn btn--green">Carrito</a>
+        <span id="cartCount" class="cart-bubble" aria-label="artículos en carrito" hidden>0</span>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1 style="font-family:'Poppins',sans-serif;margin:0 0 10px 0">Catálogo</h1>
+      <p>Filtra por <strong>gama</strong> o busca por <strong>modelo</strong>. Puedes agregar artículos y se guardarán en tu navegador.</p>
+      <div class="toolbar">
+        <input id="q" type="text" placeholder="Buscar modelo..." aria-label="Buscar modelo">
+        <select id="filtroGama" aria-label="Filtrar por gama">
+          <option value="todas">Todas las gamas</option>
+          <option value="alta">Gama alta</option>
+          <option value="media">Gama media</option>
+          <option value="entrada">Gama de entrada</option>
+        </select>
+        <button id="limpiar" class="btn btn--green" type="button">Limpiar filtros</button>
+      </div>
+    </header>
+
+    <section>
+      <div id="gridProductos" class="grid" aria-live="polite"></div>
+    </section>
+
+    <footer>© 2025 CelusMX — Demo educativa (HTML/CSS/JS). Publicado con GitHub Pages.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
